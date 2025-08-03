@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¿Que celula del sistema inmune eres?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+      background-color: #f3e8ff;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .pregunta {
+      background: #d0a2f1;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      padding: 18px 20px;
+    }
+    .pregunta p {
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .opciones label {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+    .opciones label:hover {
+      background-color: #9d4edd;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    button {
+      width: 200px;
+      align-self: center;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background-color: #9d4edd;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #dadce0;
+    }
+    #resultado {
+      margin-top: 30px;
+      padding: 20px;
+      background: #d0a2f1;
+      border-radius: 10px;
+      border: 1px solid #000000;
+      font-size: 18px;
+      font-weight: bold;
+      white-space: pre-line; /* para respetar saltos de línea */
+    }
+  </style>
+</head>
+<body>
+  <h1 style="font-family: Verdana, Geneva, sans-serif; font-weight: 700; color: #5a189a;">¿Qué célula del sistema inmune eres?</h1>
+
+  <form id="quizForm">
+
+    <div class="pregunta">
+      <p>1. ¿Cuál es tu reacción ante una situación de emergencia?</p>
+      <div class="opciones">
+        <label><input type="radio" name="q1" value="A" /> a) Me lanzo al instante sin pensarlo dos veces.</label>
+        <label><input type="radio" name="q1" value="B" /> b) Me acerco con calma y trato de ordenar el caos.</label>
+        <label><input type="radio" name="q1" value="C" /> c) Analizo lo que ocurre y luego aviso al equipo.</label>
+        <label><input type="radio" name="q1" value="D" /> d) Coordino una estrategia y tomo el control.</label>
+        <label><input type="radio" name="q1" value="E" /> e) Recuerdo experiencias pasadas para actuar con precisión.</label>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p>2. ¿Qué rol sueles tomar en un grupo de trabajo?</p>
+      <div class="opciones">
+        <label><input type="radio" name="q2" value="A" /> a) El que ejecuta rápido y resuelve en el momento.</label>
+        <label><input type="radio" name="q2" value="B" /> b) El que apoya constantemente y cuida al equipo.</label>
+        <label><input type="radio" name="q2" value="C" /> c) El que observa, recolecta información y conecta a todos.</label>
+        <label><input type="radio" name="q2" value="D" /> d) El líder que organiza, dirige y decide.</label>
+        <label><input type="radio" name="q2" value="E" /> e) El que guarda todo en su memoria y propone soluciones detalladas.</label>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p>3. ¿Qué te enoja más?</p>
+      <div class="opciones">
+        <label><input type="radio" name="q3" value="A" /> a) Que nadie actúe cuando hay un problema claro.</label>
+        <label><input type="radio" name="q3" value="B" /> b) Que no se valore el esfuerzo de mantener el orden.</label>
+        <label><input type="radio" name="q3" value="C" /> c) Que tomen decisiones sin tener la información completa.</label>
+        <label><input type="radio" name="q3" value="D" /> d) Que falte liderazgo en momentos clave.</label>
+        <label><input type="radio" name="q3" value="E" /> e) Que nadie aprenda del pasado y repita errores.</label>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p>4. ¿Cómo te enfrentas a una tarea difícil?</p>
+      <div class="opciones">
+        <label><input type="radio" name="q4" value="A" /> a) Con energía, rapidez y fuerza.</label>
+        <label><input type="radio" name="q4" value="B" /> b) Paso a paso, asegurándome de hacerlo bien.</label>
+        <label><input type="radio" name="q4" value="C" /> c) Recolecto datos, analizo, y consulto si es necesario.</label>
+        <label><input type="radio" name="q4" value="D" /> d) Diseñando un plan y guiando al resto.</label>
+        <label><input type="radio" name="q4" value="E" /> e) Consulto mis notas o recuerdos y aplico lo que aprendí.</label>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p>5. ¿Cómo sueles tomar decisiones?</p>
+      <div class="opciones">
+        <label><input type="radio" name="q5" value="A" /> a) Por instinto y urgencia.</label>
+        <label><input type="radio" name="q5" value="B" /> b) Pensando en lo que es más útil para todos.</label>
+        <label><input type="radio" name="q5" value="C" /> c) Evaluando toda la información primero.</label>
+        <label><input type="radio" name="q5" value="D" /> d) Analizando pros y contras y luego liderando la acción.</label>
+        <label><input type="radio" name="q5" value="E" /> e) Usando lo que sé, especialmente si ya lo he vivido antes.</label>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p>6. ¿Qué frase te representa mejor?</p>
+      <div class="opciones">
+        <label><input type="radio" name="q6" value="A" /> a) "Actuar rápido es mejor que no actuar."</label>
+        <label><input type="radio" name="q6" value="B" /> b) "Estoy aquí para ayudarte."</label>
+        <label><input type="radio" name="q6" value="C" /> c) "La información es poder."</label>
+        <label><input type="radio" name="q6" value="D" /> d) "Sin dirección, no hay acción."</label>
+        <label><input type="radio" name="q6" value="E" /> e) "El conocimiento es la mejor defensa."</label>
+      </div>
+    </div>
+
+    <button type="button" id="submitBtn">Enviar respuestas</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    const resultados = {
+     A: {
+    titulo: 'Neutrófilo: El guerrero Rápido',
+    descripcion: `Eres valiente, enérgico y reaccionas al instante ante los problemas. Prefieres hacer algo antes que quedarte de brazos cruzados. A veces te agotas rápido, pero tu ayuda es esencial en los momentos críticos. Como los neutrófilos, eres la primera línea de defensa.
+`,
+    imagen: 'https://i.pinimg.com/originals/62/c8/af/62c8afd91d2cc3a7aa12be25eb7512b3.png'
+
+  },
+      B: {
+        titulo: 'Macrófago: El Guardián Silencioso',
+        descripcion: `Eres fuerte, paciente y comprometido. Cuando todo parece un caos, tú no solo enfrentas el problema: lo contienes, lo transformas y sanas lo que otros dejaron atrás. No te importa el reconocimiento, sino el impacto duradero de tus acciones. Te adaptas, aprendes y sostienes sin quejarte. Como los macrófagos, limpias, defiendes y mantienes el equilibrio inmunológico. Tu presencia silenciosa es lo que mantiene todo funcionando.`
+      ,
+      imagen:'https://cdn-icons-png.freepik.com/512/8046/8046271.png'
+      },
+      C: {
+        titulo: 'Célula dentríntica: El Comunicador Natural',
+        descripcion: `Eres sociable, observador y siempre sabes con quién hablar. No te guardas nada: analizas lo que pasa a tu alrededor y haces que todos estén al tanto. Eres quien conecta ideas, personas y soluciones. Te encanta descubrir cosas nuevas y compartirlas para que el equipo funcione mejor. Como las células dendríticas, eres el puente entre mundos: traduces lo complejo, organizas la información y haces que la acción empiece. Sin ti, nadie sabría qué hacer.`
+     ,
+     imagen:'https://st4.depositphotos.com/5313596/31602/v/450/depositphotos_316026358-stock-illustration-dendritic-cell-vector-illustration.jpg'
+      },
+      D: {
+        titulo: 'Linfocito T: El Líder Inteligente',
+        descripcion: `Te gusta tomar decisiones, organizar y planear respuestas. Eres quien ve el panorama completo y sabe actuar con precisión. Eres justo, pero exigente. Como los linfocitos T, diriges la batalla con mente táctica.`
+      ,
+      imagen:'https://cdn-icons-png.flaticon.com/512/10784/10784223.png'
+      },
+      E: {
+        titulo: 'Linfocito B: El Guardián del Recuerdo',
+        descripcion: `Tu mayor poder es el conocimiento. Aprendes, guardas y recuerdas todo para usarlo con exactitud cuando hace falta. Eres meticuloso, observador y te preparas con tiempo. Sabes que cada experiencia deja una enseñanza, y tú la archivas con maestría. Como los linfocitos B, produces soluciones específicas e inteligentes. Gracias a tu memoria, el cuerpo no olvida a los enemigos que ya enfrentó.`
+      ,
+      imagen:'https://cdn-icons-png.flaticon.com/512/18232/18232859.png'
+      }
+    };
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const form = document.getElementById('quizForm');
+      const letras = ['A', 'B', 'C', 'D', 'E'];
+      const conteo = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+      for(let i = 1; i <= 6; i++) {
+        const opciones = form.elements['q'+i];
+        let elegido = null;
+
+        for(let opcion of opciones) {
+          if(opcion.checked) {
+            elegido = opcion.value;
+            break;
+          }
+        }
+
+        if (!elegido) {
+          alert('Por favor, responde la pregunta ' + i);
+          return;
+        }
+
+        if (letras.includes(elegido)) {
+          conteo[elegido]++;
+        }
+      }
+
+      // Determinar la letra con mayor conteo (en caso de empate, la que aparezca primero)
+      let maxCount = 0;
+      let mayoritario = null;
+      for(const letra of letras) {
+        if(conteo[letra] > maxCount) {
+          maxCount = conteo[letra];
+          mayoritario = letra;
+        }
+      }
+
+      if (!mayoritario) {
+        document.getElementById('resultado').textContent = 'No se pudo determinar tu perfil.';
+        return;
+      }
+
+      const resultado = resultados[mayoritario];
+  document.getElementById('resultado').innerHTML = `
+    <h2>${resultado.titulo}</h2>
+    <img src="${resultado.imagen}" alt="${resultado.titulo}" style="max-width:150px; display:block; margin: 10px auto;" />
+    <p>${resultado.descripcion.replace(/\n/g, '<br>')}</p>
+  `;
+});
+
+  </script>
+</body>
+</html>
